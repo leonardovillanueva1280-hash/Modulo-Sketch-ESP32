@@ -105,10 +105,6 @@
 - **Solución:** se incorporó el proyecto `examples/hello_idf/` con `main/main.c` y `main/CMakeLists.txt`, incluyendo `idf_component_register`.
 - **Estado:** corregido el 28/11/2026.
 
-## Actualización 03/12/2026
-
-- Prueba de integración con la IDE (`docs/10_prueba_integracion_ide.md`): crear, abrir, editar y guardar archivos, compilar para ESP32-S3 y exportar los `.bin` funcionan por la API de la IDE. Los hallazgos I-01 a I-03 corresponden a otros módulos o al integrador.
-- D-13: hallado al compilar con ESP-IDF real en Linux el 02/12 y corregido el mismo día.
 
 ## Actualización 03/12/2026
 

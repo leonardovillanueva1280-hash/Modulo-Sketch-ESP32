@@ -1,65 +1,70 @@
 # Modulo Sketch ESP32 - Backend ESP-IDF
 
-## Descripcion
+## Descripción
 
-Este repositorio contiene los avances del modulo Sketch para un IDE orientado a placas ESP32.
+Este repositorio contiene el desarrollo del módulo Sketch para un IDE orientado a placas ESP32.
 
-El objetivo es proporcionar un backend capaz de preparar el entorno ESP-IDF, compilar proyectos, identificar los artefactos generados y entregar resultados en formato JSON para su utilizacion por otros modulos del IDE.
+Su objetivo es proporcionar un backend capaz de preparar el entorno ESP-IDF, compilar proyectos, identificar los archivos generados y entregar resultados en formato JSON para su utilización por otros módulos del IDE.
 
-El backend no depende de Arduino IDE ni de Arduino CLI.
+El backend utiliza ESP-IDF como sistema de compilación. No depende de Arduino IDE ni de Arduino CLI para el flujo actual.
 
 ## Estado actual
 
 - Entorno ESP-IDF 6.1 verificado.
-- Preparacion automatica del entorno desde PowerShell.
-- Seleccion del entorno Python correspondiente a ESP-IDF.
-- Proyecto de ejemplo `hello_idf` compilado correctamente (12/11/2026).
-- Identificacion de los tres archivos BIN principales comprobada.
+- Preparación automática del entorno desde PowerShell.
+- Selección del entorno Python correspondiente a ESP-IDF.
+- Proyecto de ejemplo `hello_idf` compilado correctamente con ESP-IDF 6.1.
+- Compilación para ESP32-S3 registrada el 02/12/2026.
+- Ejecución del firmware compilado mediante QEMU registrada el 02/12/2026.
+- Exportación de archivos BIN y ejecución del binario exportado mediante QEMU registradas el 03/12/2026.
+- Identificación de los archivos BIN principales: `bootloader.bin`, `hello_idf.bin` y `partition-table.bin`.
 - Correcciones D-01 a D-07 de `docs/07_depuracion.md` incorporadas al backend y cubiertas por pruebas con `idf.py` simulado.
-- Diagnostico de errores (`src/esp32_debugger.py`) conectado al resultado JSON.
-- Operaciones del menu Sketch agregadas: subir, exportar, listar puertos y mostrar carpeta. **Implementadas, pendientes de validar con ESP-IDF real y con una placa fisica.**
-- Integracion con la IDE probada por su API el 03/12/2026: crear, abrir, editar y guardar archivos, compilar para ESP32-S3 y exportar `.bin` (18 de 21 pasos; las fallas son del modulo Archivo). Falta repetirla con la interfaz grafica.
-- Comunicacion con Editor/Compilador y Log pendiente de pruebas conjuntas.
-- Compatibilidad con otras placas y bibliotecas pendiente de validacion.
+- Diagnóstico de errores (`src/esp32_debugger.py`) conectado al resultado JSON.
+- Operaciones del menú Sketch implementadas: compilar, subir, exportar, listar puertos y mostrar la carpeta del proyecto. Las operaciones de carga física todavía requieren validación con una placa.
+- Prueba de integración con la API de la IDE realizada el 03/12/2026: 18 de 21 pasos completados. Las fallas registradas corresponden al módulo Archivo. Esta prueba no equivale a una validación completa de la interfaz gráfica.
+- Integración con la interfaz gráfica y pruebas conjuntas con los módulos Editor/Compilador y Log pendientes.
+- Compatibilidad con otras placas y bibliotecas pendiente de validación.
 
 ## Estructura relevante
 
-- `src/esp_idf_backend.py`: backend ESP-IDF (compilar, subir, exportar, puertos y carpeta).
-- `src/esp32_debugger.py`: clasificacion de errores de compilacion, carga y ejecucion.
-- `src/arduino_backend.py`: backend inicial con Arduino CLI, conservado solo como referencia (ver D-11).
-- `examples/hello_idf/`: proyecto ESP-IDF de ejemplo con la estructura que espera ESP-IDF.
-- `tests/`: pruebas automatizadas con `idf.py` simulado.
-- `docs/`: documentacion, arquitectura, contrato de integracion y pruebas. Resumen general en `docs/09_arquitectura_alcance_requerimientos.md`; prueba con la IDE en `docs/10_prueba_integracion_ide.md`.
-- `scripts/prueba_integracion_ide.py`: prueba de punta a punta contra la API de la IDE (`ide-esp32`).
-- `evidence/`: evidencias de compilacion, diagnosticos y registros de validacion.
+- `src/esp_idf_backend.py`: backend ESP-IDF. Gestiona la compilación, carga, exportación, consulta de puertos y acceso a la carpeta del proyecto.
+- `src/esp32_debugger.py`: clasificación de errores de compilación, carga y ejecución.
+- `src/arduino_backend.py`: backend inicial basado en Arduino CLI, conservado como referencia histórica.
+- `examples/hello_idf/`: proyecto ESP-IDF de ejemplo.
+- `tests/`: pruebas automatizadas del backend.
+- `docs/`: documentación de arquitectura, alcance, contrato de integración, pruebas y depuración.
+- `docs/09_arquitectura_alcance_requerimientos.md`: resumen de arquitectura, alcance y requerimientos.
+- `docs/10_prueba_integracion_ide.md`: registro de la prueba de integración con la API de la IDE.
+- `src/prueba_integracion_ide.py`: script utilizado para realizar la prueba de integración.
+- `evidence/`: evidencias de compilación, ejecución, exportación, diagnósticos y validación.
 
 ## Requisitos
 
-- Windows (tambien funciona en Linux/macOS con `export.sh`).
+- Windows como entorno documentado de ejecución.
 - Python disponible para ejecutar el backend.
 - ESP-IDF instalado y accesible.
-- Un proyecto ESP-IDF valido con `CMakeLists.txt` en su directorio raiz.
+- Un proyecto ESP-IDF válido con `CMakeLists.txt` en su directorio raíz.
 
-El backend prepara el entorno ESP-IDF automaticamente. No es necesario abrir previamente una terminal ESP-IDF configurada.
+El backend prepara el entorno ESP-IDF automáticamente. No es necesario abrir previamente una terminal ESP-IDF configurada.
 
 ## Uso del backend
 
-Abre PowerShell en la carpeta raiz del repositorio.
+Abre PowerShell en la carpeta raíz del repositorio.
 
-| Opcion del menu Sketch | Comando |
+| Opción del menú Sketch | Comando |
 |---|---|
 | Verificar / Compilar | `python .\src\esp_idf_backend.py "C:\ruta\al\proyecto" --target esp32s3` |
 | Subir | `python .\src\esp_idf_backend.py "C:\ruta\al\proyecto" --accion subir --puerto COM3` |
 | Exportar binario compilado | `python .\src\esp_idf_backend.py "C:\ruta\al\proyecto" --accion exportar --salida "C:\salida"` |
-| Mostrar carpeta del sketch | `python .\src\esp_idf_backend.py "C:\ruta\al\proyecto" --accion carpeta` |
+| Mostrar carpeta del proyecto | `python .\src\esp_idf_backend.py "C:\ruta\al\proyecto" --accion carpeta` |
 | Listar puertos | `python .\src\esp_idf_backend.py --accion puertos` |
 
 Opciones comunes:
 
-- `--target`: objetivo ESP-IDF (`esp32`, `esp32s3`, ...). Solo se ejecuta `set-target` cuando el objetivo cambia.
-- `--timeout`: tiempo maximo en segundos (1800 por defecto). Al agotarse se cierran tambien los procesos hijos.
-- `--baud`: velocidad de carga para `subir`.
-- `--json-out archivo.json`: guarda el resultado como evidencia, ademas de imprimirlo.
+- `--target`: objetivo ESP-IDF (`esp32`, `esp32s3`, etc.). Solo se ejecuta `set-target` cuando el objetivo cambia.
+- `--timeout`: tiempo máximo en segundos (1800 por defecto). Al agotarse, también se cierran los procesos hijos.
+- `--baud`: velocidad de carga para la operación `subir`.
+- `--json-out archivo.json`: guarda el resultado como evidencia, además de imprimirlo.
 
 Para probar con el ejemplo del repositorio:
 
@@ -67,62 +72,75 @@ Para probar con el ejemplo del repositorio:
 python .\src\esp_idf_backend.py .\examples\hello_idf --target esp32s3 --json-out .\evidence\hello_idf_esp32s3.json
 ```
 
-La forma anterior (`python .\src\esp_idf_backend.py "C:\ruta"`) sigue funcionando y compila.
+La forma anterior (`python .\src\esp_idf_backend.py "C:\ruta"`) sigue funcionando para compilar.
 
 ## Resultado JSON
 
-Los campos del contrato se conservan: `success`, `returncode`, `stdout`, `stderr`, `command`, `framework`, `project_path`, `build_path`, `artifacts_dir`, `bin_files`, `target` y `error`.
+El contrato conserva los campos:
 
-Campos nuevos:
+`success`, `returncode`, `stdout`, `stderr`, `command`, `framework`, `project_path`, `build_path`, `artifacts_dir`, `bin_files`, `target` y `error`.
 
-- `operation`: `compilar`, `subir`, `exportar`, `puertos` o `carpeta`.
-- `notes`: avisos que no son errores (por ejemplo, que se omitio `set-target`).
-- `events`: eventos para Log (`compile_started`, `compile_succeeded`, `compile_failed`, `upload_started`, `upload_succeeded`, `upload_failed`).
-- `flash_files`, `app_bin`, `chip`: archivos a grabar con su direccion, leidos de `build/flasher_args.json`.
-- `diagnostics`: errores clasificados por `esp32_debugger.py` cuando la operacion falla.
-- `port`, `ports`, `export_dir`, `exported_files`, `opened`: segun la operacion.
+También incluye los siguientes campos, según la operación:
 
-**Cambio para Log:** `error` ahora es un resumen (ultimas 15 lineas relevantes, maximo 2000 caracteres). El log completo sigue en `stdout` y `stderr`.
+- `operation`: operación realizada (`compilar`, `subir`, `exportar`, `puertos` o `carpeta`).
+- `notes`: avisos que no representan errores.
+- `events`: eventos destinados al módulo Log (`compile_started`, `compile_succeeded`, `compile_failed`, `upload_started`, `upload_succeeded`, `upload_failed`).
+- `flash_files`, `app_bin`, `chip`: archivos que se utilizarán para la grabación y datos del chip, obtenidos de `build/flasher_args.json`.
+- `diagnostics`: errores clasificados por `esp32_debugger.py` cuando la operación falla.
+- `port`, `ports`, `export_dir`, `exported_files`, `opened`: información adicional según la operación.
 
-El detalle esta en `docs/04_contrato_integracion.md`.
+**Cambio para Log:** `error` contiene un resumen de las últimas líneas relevantes, con un máximo de 2000 caracteres. La salida completa se conserva en `stdout` y `stderr`.
+
+El detalle del contrato se encuentra en `docs/04_contrato_integracion.md`.
 
 ## Pruebas automatizadas
+
+Para ejecutar las pruebas:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-Usan un `idf.py` simulado: no necesitan ESP-IDF ni una placa y **no sustituyen** las pruebas reales de la matriz (P-04, P-08, P-09).
+Estas pruebas utilizan un `idf.py` simulado. No requieren ESP-IDF ni una placa física y no sustituyen las pruebas realizadas con ESP-IDF real, QEMU o hardware.
+
+Los resultados deben consultarse junto con la matriz de pruebas y las evidencias correspondientes.
 
 ## Evidencias disponibles
 
-En la carpeta `evidence/` se conservan:
+En la carpeta `evidence/` se conservan registros de distintas etapas de validación:
 
-- `compilacion_hello_idf_2026-11-12.json`: resultado de una compilacion exitosa con ESP-IDF 6.1.
-- `diagnostico_entorno_python_2026-11-12.json`: registro del problema inicial de seleccion del entorno Python.
-- `README.md`: descripcion de las evidencias y pruebas realizadas.
+- `compilacion_hello_idf_2026-11-12.json`: compilación exitosa inicial con ESP-IDF 6.1.
+- `diagnostico_entorno_python_2026-11-12.json`: registro del problema inicial de selección del entorno Python.
+- `compilacion_hello_idf_esp32s3_nube_2026-12-02.json`: registro de compilación para ESP32-S3.
+- `captura_compilacion_esp32s3_2026-12-02.png`: evidencia visual de la compilación.
+- `ejecucion_hello_idf_esp32s3_qemu_2026-12-02.log`: registro de ejecución mediante QEMU.
+- `captura_ejecucion_qemu_esp32s3_2026-12-02.png`: evidencia visual de la ejecución mediante QEMU.
+- `ejecucion_bin_exportado_qemu_2026-12-03.log`: registro de ejecución del binario exportado mediante QEMU.
+- `captura_bin_exportado_qemu_2026-12-03.png`: evidencia visual de la exportación y ejecución del binario.
+- `prueba_integracion_ide_2026-12-03.json`: resultado de la prueba de integración con la API de la IDE.
+- `captura_integracion_ide_2026-12-03.png`: evidencia visual de la prueba de integración.
 
-La matriz de pruebas y la bitacora de desarrollo se encuentran en `docs/`.
+La carpeta también contiene otros archivos utilizados durante las pruebas. La descripción de cada evidencia y los resultados completos se documentan en `evidence/README.md`, la matriz de pruebas y la bitácora.
 
 ## Limitaciones actuales
 
-- El backend no convierte automaticamente archivos `.ino` en proyectos ESP-IDF.
-- La integracion con el editor y la interfaz Sketch aun debe definirse y probarse.
-- Las operaciones `subir` y `puertos` no se han probado con una placa real.
+- El backend no convierte automáticamente archivos `.ino` en proyectos ESP-IDF.
+- La prueba de integración realizada corresponde a la API de la IDE; todavía falta validar el flujo completo desde la interfaz gráfica.
+- Las operaciones de carga (`subir`) y su funcionamiento con una placa física requieren pruebas de hardware.
 - La compatibilidad con diferentes placas y bibliotecas debe validarse individualmente.
-- La integracion con los modulos Compilador y Log requiere pruebas conjuntas.
+- La integración conjunta con los módulos Editor/Compilador y Log requiere pruebas adicionales.
 
-## Criterio de validacion
+## Criterio de validación
 
-Una funcion se considera validada solamente despues de ejecutar la prueba correspondiente y conservar evidencia verificable.
+Una función se considera validada cuando se ejecuta la prueba correspondiente y se conserva evidencia verificable de su resultado.
 
-La compilacion exitosa del proyecto `hello_idf` demuestra el funcionamiento del proceso de compilacion del backend, pero no significa que todo el modulo Sketch este terminado.
+La compilación exitosa demuestra el funcionamiento del proceso de compilación del backend. La ejecución mediante QEMU permite comprobar el comportamiento del firmware en ese entorno de emulación. Ninguna de estas pruebas, por sí sola, demuestra que todo el módulo Sketch esté terminado o que funcione correctamente con una placa física.
 
 ## Registro de avance
 
-El 12 de noviembre de 2026 se ejecuto el backend desde PowerShell normal utilizando ESP-IDF 6.1.
+El 12 de noviembre de 2026 se ejecutó el backend desde PowerShell normal utilizando ESP-IDF 6.1.
 
-Resultado registrado:
+El resultado registrado fue:
 
 - `success: true`
 - `returncode: 0`
@@ -131,8 +149,13 @@ Resultado registrado:
   - `hello_idf.bin`
   - `partition-table.bin`
 
-Tambien se corrigio la seleccion de la variable PATH del entorno de Windows para evitar utilizar accidentalmente el Python global.
+También se corrigió la selección de la variable PATH del entorno de Windows para evitar utilizar accidentalmente el Python global.
 
-El 28 de noviembre de 2026 se incorporaron las correcciones de depuracion, el diagnostico y las nuevas operaciones (ver `docs/06_bitacora.md`). Hay que repetir P-04 con ESP-IDF real para validarlas.
+El 28 de noviembre de 2026 se incorporaron correcciones de depuración, el diagnóstico y nuevas operaciones del backend. Estos cambios se describen en `docs/06_bitacora.md` y `docs/07_depuracion.md`.
 
-Las pruebas de integracion y de hardware permanecen pendientes.
+El 2 de diciembre de 2026 se registraron la compilación del proyecto para ESP32-S3 y su ejecución mediante QEMU.
+
+El 3 de diciembre de 2026 se registraron la exportación y ejecución del binario exportado mediante QEMU, así como una prueba de integración con la API de la IDE. Esta última completó 18 de 21 pasos; las fallas identificadas correspondieron al módulo Archivo.
+
+Las pruebas desde la interfaz gráfica, la integración conjunta con otros módulos y la validación con una placa física permanecen pendientes.
+

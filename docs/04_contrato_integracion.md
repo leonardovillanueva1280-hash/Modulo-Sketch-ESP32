@@ -41,7 +41,7 @@ Si el objetivo pedido ya está en `sdkconfig` (`CONFIG_IDF_TARGET`), el backend 
 
 ### Otras operaciones (`--accion`)
 
-Implementadas el 28/11/2026. **Pendientes de validar con ESP-IDF real y con hardware** (P-08, P-09, P-13).
+Las operaciones adicionales fueron incorporadas el 28/11/2026. Posteriormente se registraron pruebas de exportación y ejecución de binarios mediante QEMU el 03/12/2026. La validación de las operaciones de carga y detección de puertos con una placa física continúa pendiente. Consultar la matriz de pruebas para conocer el estado individual de cada operación.
 
 | Acción | Entradas | Qué hace |
 |---|---|---|

@@ -112,19 +112,28 @@
 
 ## Actualización 03/12/2026
 
-Se realizó una prueba de integración entre el módulo Sketch y la IDE (`docs/10_prueba_integracion_ide.md`), mediante la API de la IDE. Se completaron 18 de los 21 pasos registrados.
+Se realizó una prueba de integración entre los módulos Archivo, Editor y Sketch utilizando el backend real de la IDE `Monchito5/ide-esp32`, rama `develop`, commit `0e99b3f`.
 
-Durante la prueba se obtuvieron los siguientes resultados:
+La prueba se ejecutó mediante llamadas HTTP a la API de la IDE, reproduciendo las operaciones utilizadas por las interfaces de Archivo y Sketch. Se completaron correctamente 18 de los 21 pasos registrados.
 
-- **Compilación:** se comprobó la compilación de un proyecto para ESP32-S3 desde la integración con la IDE.
-- **Exportación:** se comprobó la generación y descarga de archivos `.bin` mediante la API de la IDE.
-- **Módulo Archivo (I-01):** se identificó un problema al guardar el archivo `CMakeLists.txt`. Queda pendiente de corrección por parte del equipo responsable del módulo Archivo.
-- **Módulo Archivo (I-02):** se identificó que la plantilla de "Nuevo" genera código Arduino, incompatible con el flujo de proyectos ESP-IDF. Queda pendiente de corrección por parte del equipo responsable del módulo Archivo.
-- **Integración (I-03):** sigue pendiente acordar con el integrador cómo manejar la existencia de otra copia de `esp_idf_backend.py` en el repositorio `ide-esp32`.
+**Resultados principales:**
 
-La prueba valida parcialmente la comunicación entre Sketch y la IDE mediante API. No representa una validación completa de la interfaz gráfica ni de la integración con el módulo Log.
+- **Archivo y Editor:** se comprobó la creación, apertura y edición de archivos, así como la conservación de los cambios guardados en `main.c`.
+- **Compilación:** se compiló un proyecto ESP-IDF para ESP32-S3 mediante la API de Sketch.
+- **Exportación:** se descargaron los tres archivos `.bin` generados (`bootloader.bin`, `hello_idf.bin` y `partition-table.bin`).
+- **Ejecución en emulador:** los binarios exportados se combinaron en una imagen y se ejecutaron en QEMU para ESP32-S3. Se verificó la salida correspondiente al código editado desde el Editor.
 
-Además, se registra la corrección de D-13, identificada durante una compilación real con ESP-IDF en Linux el 02/12/2026. El problema estaba relacionado con la invocación de `export.sh` y fue corregido ese mismo día.
+**Problemas identificados:**
+
+- **I-01 — Módulo Archivo:** no permite guardar archivos `CMakeLists.txt`, debido a las extensiones permitidas en su configuración. Esto impide guardar directamente los archivos de configuración de un proyecto ESP-IDF.
+- **I-02 — Módulo Archivo:** la plantilla de "Nuevo" genera código Arduino (`setup()`, `loop()` y `Serial`), incompatible con el flujo de compilación ESP-IDF.
+- **I-03 — Integración:** el repositorio `ide-esp32` contiene otra copia de `esp_idf_backend.py`, por lo que las correcciones realizadas en un repositorio no se reflejan automáticamente en el otro.
+
+Los hallazgos I-01 e I-02 corresponden al módulo Archivo y quedan pendientes de corrección por el equipo responsable. I-03 requiere un acuerdo con el integrador sobre el mantenimiento de una única versión del backend.
+
+**Alcance de la validación:** la prueba se ejecutó en Linux en la nube, con ESP-IDF v6.1 y objetivo ESP32-S3. No se utilizó la interfaz gráfica de Flutter, por lo que se validaron las operaciones mediante API, pero no los clics ni el comportamiento visual. Quedan pendientes la repetición de la prueba en Windows desde la interfaz gráfica y la validación de la carga de firmware con una placa física (P-09).
+
+La evidencia y el procedimiento para repetir la prueba se encuentran documentados en `docs/10_prueba_integracion_ide.md`.
 ## Cómo ejecutar las pruebas del backend
 
 ```

@@ -4,10 +4,14 @@
 Eliminar la dependencia de Arduino IDE y Arduino CLI. Este prototipo llama a `idf.py build`.
 
 ## Importante
+
 - El ejemplo es un proyecto ESP-IDF en C, no un sketch `.ino`.
-- El backend Python es un adaptador, no un compilador propio.
+- El backend Python funciona como adaptador: prepara el entorno y ejecuta las herramientas de ESP-IDF, pero no es un compilador propio.
 - Requiere ESP-IDF y su toolchain instalados.
-- La compilación de `hello_idf` con ESP-IDF 6.1 se validó el 12/11/2026 en el equipo del autor (ver `evidence/`). La carga en una placa física sigue sin validarse.
+- La compilación de `hello_idf` con ESP-IDF 6.1 se validó inicialmente el 12/11/2026.
+- El 02/12/2026 se registraron una compilación para ESP32-S3 y la ejecución del firmware mediante QEMU.
+- El 03/12/2026 se registraron la exportación de archivos BIN y la ejecución del binario exportado mediante QEMU.
+- Estas pruebas no equivalen a una validación de carga en una placa física, que continúa pendiente.
 
 ## Prueba en Windows
 1. Instala ESP-IDF desde la guía oficial de Espressif.

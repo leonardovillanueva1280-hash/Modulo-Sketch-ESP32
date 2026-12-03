@@ -8,7 +8,7 @@
 
 1. Lectura completa del código y de la documentación del repositorio.
 2. Comparación entre lo que afirma la documentación y lo que contiene el repositorio.
-3. Corrección del backend y prueba de la lógica con un `idf.py` **simulado** (`tests/test_esp_idf_backend.py`, 12 pruebas, todas correctas).
+3. Corrección del backend y pruebas automatizadas de la lógica con un `idf.py` **simulado**. La revisión inicial registró 12 pruebas; posteriormente, la suite se amplió a 43 pruebas entre backend y diagnóstico (`tests/test_esp_idf_backend.py`).
 
 > **Limitación:** la revisión se hizo sin ESP-IDF instalado. Las correcciones del código están verificadas contra un `idf.py` simulado, **no** contra una compilación real. Antes de marcarlas como validadas hay que repetir P-04 en el equipo con ESP-IDF y guardar la evidencia (ver D-08).
 

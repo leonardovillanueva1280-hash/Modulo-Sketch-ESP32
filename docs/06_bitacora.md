@@ -1,4 +1,4 @@
-﻿# Bitacora de trabajo - Modulo Sketch ESP32
+# Bitacora de trabajo - Modulo Sketch ESP32
 
 ## 22/10/2026 - Prueba de compilacion para ESP32
 
@@ -104,3 +104,4 @@ La compilacion finalizo correctamente con `success: true` y `returncode: 0`. El 
 **Documentacion:** se agrego `docs/09_arquitectura_alcance_requerimientos.md` (rol y arquitectura, alcance, tecnologias, requerimientos funcionales y no funcionales, contratos de API).
 
 **Pendiente:** repetir la prueba con la interfaz grafica en Windows y probar la carga en placa (P-09).
+

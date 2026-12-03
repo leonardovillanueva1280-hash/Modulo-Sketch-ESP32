@@ -1,3 +1,12 @@
+"""Pruebas del backend ESP-IDF con un idf.py simulado.
+
+No necesitan ESP-IDF instalado ni una placa. No sustituyen las pruebas
+reales de la matriz (P-04, P-08, P-09).
+
+Ejecutar desde la raiz del repositorio:
+    python -m unittest discover -s tests -v
+"""
+
 import json
 import os
 import subprocess
@@ -405,5 +414,7 @@ class TestLineaDeComandos(BaseProyecto):
     def test_proyecto_obligatorio_salvo_puertos(self):
         with patch("sys.stderr"), self.assertRaises(SystemExit):
             backend.main(["--accion", "subir"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

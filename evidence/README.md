@@ -1,4 +1,4 @@
-﻿# Evidencias de compilacion ESP-IDF
+# Evidencias de compilacion ESP-IDF
 
 Esta carpeta conserva evidencias relacionadas con la validacion del modulo Sketch mediante ESP-IDF.
 
@@ -61,3 +61,4 @@ Limitaciones: el emulador no sustituye a una placa fisica (P-09 sigue pendiente)
 - `ejecucion_bin_exportado_qemu_2026-12-03.log` y `captura_bin_exportado_qemu_2026-12-03.png`: los `.bin` descargados desde Sketch, ejecutados en el emulador ESP32-S3; muestran el texto editado desde la IDE.
 
 Se hizo por la API, no con la interfaz grafica de Flutter. Detalle en `docs/10_prueba_integracion_ide.md`.
+

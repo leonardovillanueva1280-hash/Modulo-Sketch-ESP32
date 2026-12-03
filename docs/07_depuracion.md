@@ -84,22 +84,26 @@
 - **Estado:** pendiente; requiere ejecutarse en el equipo del responsable de Sketch.
 
 ### D-09 — Referencias rotas y textos contradictorios
-- `README.md` menciona la carpeta `examples/`, que no existe en el repositorio.
-- `README_ESP.md` apunta a `examples/hello_idf/` y a `docs/MIGRACION_ESP_IDF.md`; el archivo real es `docs/_ESP_IDF.md`.
-- `README_ESP.md` y `docs/_ESP_IDF.md` dicen que no hay validación, lo que contradice al README principal.
-- **Acción propuesta:** subir `examples/hello_idf/` completo, corregir las rutas y actualizar o eliminar `README_ESP.md`.
+
+- **Descripción:** se encontraron referencias a carpetas y documentos inexistentes, además de diferencias entre el estado de validación descrito en los README.
+- **Solución:** se incorporó `examples/hello_idf/`, se corrigieron las referencias documentales y se actualizaron `README_ESP.md` y `docs/_ESP_IDF.md`.
+- **Estado:** corregido el 28/11/2026.
 
 ### D-10 — Formato de `06_bitacora.md`
-- **Descripción:** el archivo tiene caracteres de escape (`\###`, `\*\*`) y se ve como texto crudo en GitHub.
-- **Acción propuesta:** quitar las barras invertidas. Además, esa entrada describe una prueba con Arduino CLI; conviene indicarlo o agregar una entrada nueva para la prueba con ESP-IDF.
+
+- **Descripción:** el archivo contenía caracteres de escape (`\\###`, `\\*\\*`) que provocaban que GitHub mostrara el formato Markdown como texto crudo.
+- **Solución:** se corrigieron los caracteres de escape y se conservó la entrada histórica de la prueba con Arduino CLI, diferenciándola de las pruebas posteriores con ESP-IDF.
+- **Estado:** resuelto.
 
 ### D-11 — `arduino_backend.py`
 - **Descripción:** el objetivo del módulo es no depender de Arduino CLI, pero el archivo sigue en `src/`.
 - **Acción propuesta:** el equipo decide si se elimina o se marca como obsoleto. Su función `list-ports` podría servir de referencia para P-08 (detección de puertos).
 
-### D-12 — `evidence/` no es un proyecto compilable
-- **Descripción:** `evidence/main.c` y `evidence/CMakeLists.txt` están en la misma carpeta; ESP-IDF espera `main/main.c` y `main/CMakeLists.txt` (con `idf_component_register`).
-- **Acción propuesta:** subir `examples/hello_idf/` completo (D-09) y dejar en `evidence/` solo capturas y JSON.
+### D-12 — Estructura del proyecto de ejemplo
+
+- **Descripción:** `evidence/main.c` y `evidence/CMakeLists.txt` estaban en una estructura que no correspondía a la esperada por ESP-IDF.
+- **Solución:** se incorporó el proyecto `examples/hello_idf/` con `main/main.c` y `main/CMakeLists.txt`, incluyendo `idf_component_register`.
+- **Estado:** corregido el 28/11/2026.
 
 ## Actualización 03/12/2026
 

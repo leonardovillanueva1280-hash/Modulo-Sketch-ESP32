@@ -123,6 +123,8 @@ Debe recibir y presentar los mensajes de compilación y los errores. El formato 
 
 Las acciones `puertos` y `subir` ya están implementadas, pero no forman parte de las operaciones verificadas hasta completar P-08 y P-09 con una placa real. Falta acordar con el módulo Herramientas si la lista de puertos se toma de este backend o de Herramientas.
 
+**Estado de integración:** El 03/12/2026 se realizó una prueba de integración con la API de la IDE, registrada en `docs/10_prueba_integracion_ide.md`. Se completaron 18 de 21 pasos; las fallas registradas correspondieron al módulo Archivo. Esta prueba permitió comprobar parte de la comunicación entre módulos, pero no sustituye las pruebas conjuntas completas ni la validación desde la interfaz gráfica.
+
 ## 6. Eventos propuestos para el log
 
 Se proponen los siguientes eventos:

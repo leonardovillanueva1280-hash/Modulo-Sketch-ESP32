@@ -130,6 +130,8 @@ Los hallazgos I-01 e I-02 corresponden al módulo Archivo y quedan pendientes de
 **Alcance de la validación:** la prueba se ejecutó en Linux en la nube, con ESP-IDF v6.1 y objetivo ESP32-S3. No se utilizó la interfaz gráfica de Flutter, por lo que se validaron las operaciones mediante API, pero no los clics ni el comportamiento visual. Quedan pendientes la repetición de la prueba en Windows desde la interfaz gráfica y la validación de la carga de firmware con una placa física (P-09).
 
 La evidencia y el procedimiento para repetir la prueba se encuentran documentados en `docs/10_prueba_integracion_ide.md`.
+
+
 ## Cómo ejecutar las pruebas del backend
 
 ```

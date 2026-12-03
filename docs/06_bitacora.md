@@ -79,7 +79,7 @@ La compilacion finalizo correctamente con `success: true` y `returncode: 0`. El 
 - `examples/hello_idf/` con estructura ESP-IDF valida.
 - 43 pruebas automatizadas con `idf.py` simulado; todas pasan.
 
-**Alcance y limitaciones:** Los cambios se probaron solo con simulacion. Ninguna operacion nueva se ha ejecutado con ESP-IDF real ni con una placa. Hay que repetir P-04 y ejecutar P-08, P-09, P-13 y P-14 guardando la evidencia antes de marcarlas como completadas.
+**Alcance y limitaciones:** En esta fecha, los cambios se probaron mediante pruebas automatizadas con `idf.py` simulado. Todavía no se habían realizado pruebas de las nuevas operaciones con ESP-IDF real ni con una placa física. Por ello, quedaron pendientes las validaciones correspondientes a P-08, P-09, P-13 y P-14. Las pruebas posteriores se registran en las entradas del 02/12/2026 y 03/12/2026.
 
 ---
 

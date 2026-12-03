@@ -110,14 +110,21 @@
 - Prueba de integración con la IDE (`docs/10_prueba_integracion_ide.md`): crear, abrir, editar y guardar archivos, compilar para ESP32-S3 y exportar los `.bin` funcionan por la API de la IDE. Los hallazgos I-01 a I-03 corresponden a otros módulos o al integrador.
 - D-13: hallado al compilar con ESP-IDF real en Linux el 02/12 y corregido el mismo día.
 
-## Actualización 28/11/2026
+## Actualización 03/12/2026
 
-- D-01 a D-07 se incorporaron a `src/esp_idf_backend.py` y se cubren con `tests/test_esp_idf_backend.py`. D-03 se comprobó con procesos reales en Linux; en Windows usa `taskkill /T /F` y falta probarlo.
-- D-09: `README_ESP.md` y `docs/_ESP_IDF.md` ya apuntan a archivos que existen y no contradicen al README principal.
-- D-12: `main.c` y `CMakeLists.txt` se movieron a `examples/hello_idf/` con `main/CMakeLists.txt` (`idf_component_register`).
-- `esp32_debugger` se renombró a `esp32_debugger.py` para poder importarlo; sus patrones se adaptaron a ESP-IDF y su resultado aparece en el campo `diagnostics`.
-- Siguen pendientes D-08 (repetir P-04 real con `--json-out` y guardar la evidencia de P-03, P-06 y P-07) y D-11 (decisión del equipo sobre `arduino_backend.py`).
+Se realizó una prueba de integración entre el módulo Sketch y la IDE (`docs/10_prueba_integracion_ide.md`), mediante la API de la IDE. Se completaron 18 de los 21 pasos registrados.
 
+Durante la prueba se obtuvieron los siguientes resultados:
+
+- **Compilación:** se comprobó la compilación de un proyecto para ESP32-S3 desde la integración con la IDE.
+- **Exportación:** se comprobó la generación y descarga de archivos `.bin` mediante la API de la IDE.
+- **Módulo Archivo (I-01):** se identificó un problema al guardar el archivo `CMakeLists.txt`. Queda pendiente de corrección por parte del equipo responsable del módulo Archivo.
+- **Módulo Archivo (I-02):** se identificó que la plantilla de "Nuevo" genera código Arduino, incompatible con el flujo de proyectos ESP-IDF. Queda pendiente de corrección por parte del equipo responsable del módulo Archivo.
+- **Integración (I-03):** sigue pendiente acordar con el integrador cómo manejar la existencia de otra copia de `esp_idf_backend.py` en el repositorio `ide-esp32`.
+
+La prueba valida parcialmente la comunicación entre Sketch y la IDE mediante API. No representa una validación completa de la interfaz gráfica ni de la integración con el módulo Log.
+
+Además, se registra la corrección de D-13, identificada durante una compilación real con ESP-IDF en Linux el 02/12/2026. El problema estaba relacionado con la invocación de `export.sh` y fue corregido ese mismo día.
 ## Cómo ejecutar las pruebas del backend
 
 ```

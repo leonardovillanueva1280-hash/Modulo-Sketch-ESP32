@@ -18,7 +18,7 @@ El backend utiliza ESP-IDF como sistema de compilación. No depende de Arduino I
 - Ejecución del firmware compilado mediante QEMU registrada el 02/12/2026.
 - Exportación de archivos BIN y ejecución del binario exportado mediante QEMU registradas el 03/12/2026.
 - Identificación de los archivos BIN principales: `bootloader.bin`, `hello_idf.bin` y `partition-table.bin`.
-- Correcciones D-01 a D-07 de `docs/07_depuracion.md` incorporadas al backend y cubiertas por pruebas con `idf.py` simulado.
+- Correcciones D-01 a D-07 de `docs/07_depuracion.md` incorporadas al backend. Su lógica cuenta con cobertura de pruebas automatizadas mediante `idf.py` simulado; D-03 también fue comprobada con procesos reales en Linux. Algunas validaciones específicas, como la de Windows para D-05, siguen pendientes.
 - Diagnóstico de errores (`src/esp32_debugger.py`) conectado al resultado JSON.
 - Operaciones del menú Sketch implementadas: compilar, subir, exportar, listar puertos y mostrar la carpeta del proyecto. Las operaciones de carga física todavía requieren validación con una placa.
 - Prueba de integración con la API de la IDE realizada el 03/12/2026: 18 de 21 pasos completados. Las fallas registradas corresponden al módulo Archivo. Esta prueba no equivale a una validación completa de la interfaz gráfica.

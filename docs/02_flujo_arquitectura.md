@@ -6,7 +6,7 @@
 
 La integracion con Log/Monitorizacion y los demas modulos debe respetar el contrato de integracion acordado.
 
-La carga al ESP32 es una operacion independiente y solo se considerara implementada cuando exista una prueba satisfactoria con hardware real.
+La carga al ESP32 es una operación independiente de la compilación. La operación `subir` está implementada en el backend, pero su funcionamiento con una placa física continúa pendiente de validación.
 
 **Nota de compatibilidad:** ESP-IDF utiliza proyectos basados en CMake. No compila directamente un archivo `.ino` como un proyecto ESP-IDF convencional. La integracion con el editor debe definir como se organiza o adapta el codigo antes de compilarlo.
 

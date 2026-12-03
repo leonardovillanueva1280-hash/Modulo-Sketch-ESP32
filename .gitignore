@@ -9,3 +9,4 @@ dist/
 .env
 .vscode/
 .idea/
+e2e_sketchbook/

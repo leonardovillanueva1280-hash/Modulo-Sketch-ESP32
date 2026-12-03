@@ -37,6 +37,22 @@ De esta manera, no es necesario activar manualmente ESP-IDF desde una terminal a
 
 `python src/esp_idf_backend.py "ruta_del_proyecto" --target esp32`
 
+Si el objetivo pedido ya está en `sdkconfig` (`CONFIG_IDF_TARGET`), el backend omite `set-target` para no borrar la carpeta `build` y lo indica en `notes`.
+
+### Otras operaciones (`--accion`)
+
+Implementadas el 28/11/2026. **Pendientes de validar con ESP-IDF real y con hardware** (P-08, P-09, P-13).
+
+| Acción | Entradas | Qué hace |
+|---|---|---|
+| `compilar` (predeterminada) | `project`, `--target`, `--timeout` | `set-target` solo si cambia el objetivo, y `idf.py build`. |
+| `subir` | `project`, `--puerto`, `--baud`, `--target`, `--timeout` | `idf.py -p PUERTO [-b BAUD] flash`; compila primero si hace falta. |
+| `exportar` | `project`, `--salida` (por defecto `project/export`) | Copia los `.bin` de la última compilación y escribe `flash_files.json` con la dirección de cada uno. No ejecuta ESP-IDF. |
+| `puertos` | `--timeout` | Lista los puertos serie con el Python de ESP-IDF (pyserial). |
+| `carpeta` | `project` | Abre la carpeta del proyecto en el explorador del sistema. |
+
+Todas aceptan `--json-out archivo.json` para guardar el resultado como evidencia.
+
 ## 3. Resultado normalizado
 
 El backend devuelve un objeto JSON con los siguientes campos:
@@ -52,7 +68,20 @@ El backend devuelve un objeto JSON con los siguientes campos:
 - `artifacts_dir`: carpeta donde se encuentran los artefactos.
 - `bin_files`: rutas de los archivos `.bin` detectados después de una compilación exitosa.
 - `target`: objetivo solicitado, si se proporcionó.
-- `error`: descripción del error cuando la operación no termina correctamente.
+- `error`: **resumen** del error cuando la operación no termina correctamente (últimas 15 líneas relevantes, máximo 2000 caracteres). El log completo está en `stdout` y `stderr`.
+
+Campos agregados el 28/11/2026, sin cambiar los anteriores:
+
+- `operation`: acción ejecutada (`compilar`, `subir`, `exportar`, `puertos`, `carpeta`).
+- `notes`: lista de avisos que no son errores.
+- `events`: eventos de la sección 6 producidos por la operación, en orden.
+- `flash_files`: lista de `{offset, path}` leída de `build/flasher_args.json`.
+- `app_bin`: ruta del binario de la aplicación.
+- `chip`: chip indicado por ESP-IDF en `flasher_args.json`.
+- `diagnostics`: resultado de `esp32_debugger.py` cuando la operación falla (`has_diagnostics`, `error_count`, `classified_errors`, `summary`). Cada error trae `category`, `title`, `file`, `line` y `suggestion`.
+- `port` (subir), `ports` (puertos), `export_dir` y `exported_files` (exportar), `opened` (carpeta).
+
+Si no existe `flasher_args.json`, `bin_files` se obtiene por extensión (sin `CMakeFiles`) y se avisa en `notes`.
 
 Los campos deben conservar sus nombres para facilitar la integración con los demás módulos.
 
@@ -92,7 +121,7 @@ Debe recibir y presentar los mensajes de compilación y los errores. El formato 
 
 ### Carga de firmware
 
-La detección de puertos y la carga del firmware requieren una implementación y pruebas independientes. No forman parte de las operaciones actualmente verificadas en este backend.
+Las acciones `puertos` y `subir` ya están implementadas, pero no forman parte de las operaciones verificadas hasta completar P-08 y P-09 con una placa real. Falta acordar con el módulo Herramientas si la lista de puertos se toma de este backend o de Herramientas.
 
 ## 6. Eventos propuestos para el log
 
@@ -105,7 +134,7 @@ Se proponen los siguientes eventos:
 - `upload_succeeded`
 - `upload_failed`
 
-Estos eventos son una propuesta de integración. El backend actual devuelve un resultado JSON, pero aún no implementa por sí solo un sistema de eventos compartido.
+El backend incluye en el campo `events` los eventos que produjo cada operación. Todavía no existe un sistema de eventos compartido entre módulos: Log debe leer ese campo hasta que se acuerde el mecanismo definitivo.
 
 ## 7. Acuerdos pendientes
 

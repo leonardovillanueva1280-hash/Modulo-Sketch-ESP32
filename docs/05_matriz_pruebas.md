@@ -1,4 +1,4 @@
-﻿# Matriz de pruebas
+# Matriz de pruebas
 
 **Estado:** actualizar cada prueba unicamente despues de ejecutarla y conservar evidencia verificable.
 
@@ -11,12 +11,19 @@
 | P-05 | Identificar archivos `.bin` | Se identifican los artefactos relevantes sin archivos auxiliares de CMake | Completada | JSON del 12/11/2026 con `hello_idf.bin`, `bootloader.bin` y `partition-table.bin` |
 | P-06 | Manejar una ruta inexistente | El backend informa el error sin declarar exito | Completada | JSON con `success: false` y error de carpeta inexistente |
 | P-07 | Manejar un proyecto invalido | El backend informa la ausencia de `CMakeLists.txt` | Completada | JSON con `success: false` y error por falta de `CMakeLists.txt` |
-| P-08 | Detectar puertos | Se identifican los puertos disponibles mediante una implementacion definida | Pendiente | Salida de la herramienta seleccionada |
-| P-09 | Cargar firmware en hardware | La carga termina correctamente en una placa real | Pendiente | Registro de carga y modelo de placa |
+| P-08 | Detectar puertos | Se identifican los puertos disponibles mediante una implementacion definida | Pendiente (implementado) | Ejecutar `--accion puertos --json-out` con la placa conectada |
+| P-09 | Cargar firmware en hardware | La carga termina correctamente en una placa real | Pendiente (implementado) | Ejecutar `--accion subir --puerto ... --json-out`; registrar modelo de placa |
 | P-10 | Compilar un proyecto con biblioteca | Un proyecto que utiliza la biblioteca compila correctamente | Pendiente | Proyecto y registro de compilacion |
-| P-11 | Integracion con otros modulos | Los modulos intercambian datos conforme al contrato | Pendiente | Prueba conjunta |
-| P-12 | Probar otros objetivos ESP32 | Cada objetivo requerido compila correctamente | Pendiente | Resultados por objetivo |
-| P-13 | Exportar artefactos | Los archivos se guardan o exportan segun el contrato acordado | Pendiente | Archivos y registro de exportacion |
+| P-11 | Integracion con otros modulos | Los modulos intercambian datos conforme al contrato | Parcial | Archivo + Sketch por la API de la IDE, 18 de 21 pasos (03/12, `docs/10`); falta con la interfaz grafica y con Log |
+| P-12 | Probar otros objetivos ESP32 | Cada objetivo requerido compila correctamente | Parcial | `esp32s3` compilado en Linux y ejecutado en emulador (02/12 y 03/12); falta en Windows |
+| P-13 | Exportar artefactos | Los archivos se guardan o exportan segun el contrato acordado | Parcial | Exportacion probada en Linux (02/12) y descarga de `.bin` por la API de la IDE (03/12); falta en Windows |
+| P-14 | Diagnosticar errores | Una compilacion con un error conocido devuelve `diagnostics` con la categoria correcta | Pendiente (implementado) | Compilar un proyecto con un error intencional y guardar el JSON |
+
+"Pendiente (implementado)" significa que el codigo existe y pasa las pruebas automatizadas, pero falta la prueba real con evidencia.
+
+## Pruebas automatizadas
+
+`python -m unittest discover -s tests -v` ejecuta 43 pruebas con `idf.py` simulado (backend y diagnostico). Todas pasan al 28/11/2026. No sustituyen las pruebas de esta matriz.
 
 ## Incidencia corregida
 

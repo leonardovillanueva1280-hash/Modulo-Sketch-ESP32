@@ -35,7 +35,7 @@ El backend utiliza ESP-IDF como sistema de compilación. No depende de Arduino I
 - `docs/`: documentación de arquitectura, alcance, contrato de integración, pruebas y depuración.
 - `docs/09_arquitectura_alcance_requerimientos.md`: resumen de arquitectura, alcance y requerimientos.
 - `docs/10_prueba_integracion_ide.md`: registro de la prueba de integración con la API de la IDE.
-- `src/prueba_integracion_ide.py`: script utilizado para realizar la prueba de integración.
+- `scripts/prueba_integracion_ide.py`: script utilizado para realizar la prueba de integración con la API de la IDE.
 - `evidence/`: evidencias de compilación, ejecución, exportación, diagnósticos y validación.
 
 ## Requisitos

@@ -57,7 +57,7 @@ Todas aceptan `--json-out archivo.json` para guardar el resultado como evidencia
 
 El backend devuelve un objeto JSON con los siguientes campos:
 
-- `success`: indica si la operación de compilación terminó correctamente.
+- `success`: indica si la operación solicitada terminó correctamente.
 - `returncode`: código de salida del último comando ejecutado, cuando existe.
 - `stdout`: salida estándar del proceso.
 - `stderr`: salida de error del proceso.

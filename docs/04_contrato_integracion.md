@@ -125,7 +125,7 @@ Las acciones `puertos` y `subir` ya están implementadas, pero no forman parte d
 
 **Estado de integración:** El 03/12/2026 se realizó una prueba de integración con la API de la IDE, registrada en `docs/10_prueba_integracion_ide.md`. Se completaron 18 de 21 pasos; las fallas registradas correspondieron al módulo Archivo. Esta prueba permitió comprobar parte de la comunicación entre módulos, pero no sustituye las pruebas conjuntas completas ni la validación desde la interfaz gráfica.
 
-## 6. Eventos propuestos para el log
+## 6. Eventos incluidos en el resultado para Log
 
 Se proponen los siguientes eventos:
 
